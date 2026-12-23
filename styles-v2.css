@@ -1,8 +1,9 @@
 :root {
     --fondo-crema: #f4f2e6; 
-    --fondo-verde: #a9d2bc; 
+    --verde-oscuro: #2f5d4a; /* fondos con texto blanco y botones */
+    --verde-claro: #a9d2bc; /* solo decoración */
     --fondo-celeste: #e0f0f5;
-    --texto-violeta: #9987af; 
+    --texto-violeta: #6b5687; /* solo sobre fondos claros */
     --icono-naranja: #ef8b6c; 
     --texto-oscuro: #5a5a5a; 
 }
@@ -11,6 +12,28 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--icono-naranja);
+    outline-offset: 3px;
+}
+
+.sprite {
+    position: absolute;
+}
+
+h1, h2 {
+    text-wrap: balance;
+}
+
+.nowrap {
+    white-space: nowrap;
 }
 
 body {
@@ -30,7 +53,7 @@ body {
 
 /* Header */
 header {
-    background-color: var(--fondo-verde); 
+    background-color: var(--verde-oscuro);
     color: white;
     text-align: center;
     position: relative;
@@ -41,11 +64,11 @@ header {
 .welcome-badge {
     display: inline-block;
     background-color: white; 
-    color: var(--fondo-verde);
+    color: var(--verde-oscuro);
     padding: 6px 15px;
     border-radius: 20px;
     font-size: 0.9rem;
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 20px;
@@ -53,68 +76,90 @@ header {
 
 header h1 {
     font-family: 'Lora', serif;
-    font-size: 3.8rem;
+    font-size: 3.4rem;
     margin-bottom: 10px;
     color: white; 
     line-height: 1.2;
 }
 
+.hero-lead {
+    font-size: 1.4rem;
+    line-height: 1.5;
+    max-width: 680px;
+    margin: 0 auto 20px auto;
+}
+
 .subtitle {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     font-weight: 700;
-    color: white;
-    margin-bottom: 15px;
-    opacity: 0.9;
+    line-height: 1.5;
+    margin-bottom: 25px;
 }
 
 .hero-description {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     color: white; 
     max-width: 600px;
-    margin: 0 auto 30px auto; 
-    opacity: 0.9;
+    margin: 0 auto;
     padding: 0 15px;
 }
 
-/* Hero CTA Button */
+/* Botones de WhatsApp */
 .hero-cta {
     display: flex;
     justify-content: center;
-    margin-bottom: 40px;
+    margin-bottom: 30px;
 }
 
-.btn-hero {
+.section-cta {
+    margin-top: 30px;
+}
+
+.btn-whatsapp {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 15px;
+    max-width: 100%;
     text-decoration: none;
-    color: var(--fondo-verde);
-    background-color: white; 
-    font-size: 1.3rem;
-    font-weight: 800;
-    transition: all 0.3s ease;
+    color: white;
+    background-color: var(--verde-oscuro);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     padding: 10px 30px 10px 12px;
     border-radius: 50px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
 }
 
-.btn-hero:hover {
+.btn-whatsapp:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-    color: var(--texto-violeta);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
-.btn-hero .contact-icon {
-    background-color: var(--icono-naranja); 
-    color: white;
+/* Versión para las secciones de fondo verde oscuro */
+.btn-claro {
+    color: var(--verde-oscuro);
+    background-color: white;
+}
+
+.contact-icon {
+    background-color: var(--icono-naranja);
+    color: #1f3f32;
     width: 40px;
     height: 40px;
+    min-width: 40px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+/* Botón fijo: solo en celular */
+.boton-fijo {
+    display: none;
+}
 
 .section-title {
     color: var(--texto-violeta); 
@@ -128,16 +173,35 @@ header h1 {
     text-align: left;
 }
 
-.intro-text {
-    font-size: 1.3rem;
+/* Situaciones */
+.situaciones-list {
+    list-style-type: none;
+    font-size: 1.2rem;
+    line-height: 1.5;
     max-width: 700px;
     margin: 0 auto;
-    color: var(--texto-oscuro);
+    text-align: left;
     background-color: white;
-    padding: 40px;
+    padding: 25px 40px;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.02);
     border-top: 4px solid var(--icono-naranja);
+}
+
+.situaciones-list li {
+    position: relative;
+    padding: 12px 0 12px 30px;
+}
+
+.situaciones-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 21px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--verde-claro);
 }
 
 p {
@@ -147,6 +211,30 @@ p {
 strong {
     color: var(--texto-violeta);
     font-weight: 700;
+}
+
+.motivos {
+    margin: 25px 0 0 0;
+}
+
+.cierre {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 10px 0 0 0;
+}
+
+/* Consulta por niños */
+.ninos-box {
+    background-color: white;
+    padding: 40px;
+    border-radius: 30px 30px 100px 30px;
+    border-bottom: 5px solid var(--verde-claro);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+
+.ninos-box p {
+    max-width: 700px;
+    margin: 0 auto;
 }
 
 /* Profile Section */
@@ -163,11 +251,29 @@ strong {
     height: 450px;
     object-fit: cover;
     border-radius: 30px 30px 100px 30px;
-    box-shadow: -15px 15px 0px var(--fondo-verde); 
+    box-shadow: -15px 15px 0px var(--verde-claro); 
 }
 
 .profile-text {
     flex: 1;
+}
+
+.credenciales {
+    list-style-type: none;
+    max-width: 350px;
+    margin-top: 35px;
+}
+
+.credenciales li {
+    background-color: white;
+    color: var(--texto-violeta);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 10px 18px;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    border-left: 5px solid var(--verde-claro);
 }
 
 /* Valores Box */
@@ -176,7 +282,7 @@ strong {
     padding: 30px;
     border-radius: 20px;
     margin-top: 30px;
-    border-left: 5px solid var(--fondo-verde); 
+    border-left: 5px solid var(--verde-claro); 
 }
 
 .valores-box h3 {
@@ -264,21 +370,58 @@ strong {
     padding: 20px;
     border-radius: 20px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
+    text-align: left;
 }
 
-.fun-list li span {
-    font-size: 1.5rem;
-    margin-top: 3px;
-    min-width: 25px;
+.fun-list h3 {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--texto-violeta);
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.fun-list p {
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* Preguntas frecuentes */
+.faq-list {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.faq-list details {
+    background-color: white;
+    border-radius: 20px;
+    border-left: 5px solid var(--verde-claro);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    margin-bottom: 12px;
+}
+
+.faq-list summary {
+    cursor: pointer;
+    color: var(--texto-violeta);
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 16px 20px;
+    border-radius: 20px;
+}
+
+.faq-list details p {
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 20px 18px 20px;
 }
 
 /* Contact Section */
 .contact-wrapper {
-    background-color: var(--fondo-verde); 
-    margin-top: 80px;
+    background-color: var(--verde-oscuro);
+    margin-top: 40px;
     border-top-left-radius: 80px; 
 }
 
@@ -286,143 +429,278 @@ strong {
     text-align: center;
 }
 
-.contact-wrapper .section-title, .contact-wrapper .modalidad-text, .contact-wrapper p {
+.contact-wrapper .section-title, .contact-wrapper p, .contact-wrapper strong {
     color: white; 
 }
 
 .contact-wrapper .modalidad-text {
     font-size: 1.3rem;
-    font-weight: bold;
-}
-
-.contact-minimal {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    margin-top: 20px;
-}
-
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    text-decoration: none;
-    color: white;
-    font-size: 1.3rem;
     font-weight: 700;
-    transition: all 0.3s ease;
-    padding: 10px 25px;
-    border-radius: 50px;
-    background-color: rgba(255, 255, 255, 0.2); 
-    width: fit-content;
-    max-width: 100%;
-}
-
-.contact-item:hover {
-    background-color: white;
-    color: var(--texto-violeta);
-    transform: translateY(-3px);
-}
-
-.contact-icon {
-    background-color: var(--icono-naranja); 
-    color: white;
-    width: 45px;
-    height: 45px;
-    min-width: 45px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 footer {
     text-align: center;
-    padding: 20px;
+    padding: 20px 20px 40px 20px;
     color: white;
-    font-size: 0.9rem;
-    background-color: var(--fondo-verde);
-    padding-bottom: 40px;
+    font-size: 1rem;
+    background-color: var(--verde-oscuro);
+}
+
+footer p {
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 25px;
+}
+
+.footer-links a {
+    color: white;
+    padding: 5px 0;
+}
+
+/* Página de privacidad */
+.legal {
+    max-width: 760px;
+}
+
+.legal h1, .legal h2 {
+    color: var(--texto-violeta);
+    font-family: 'Lora', serif;
+    line-height: 1.3;
+}
+
+.legal h1 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.legal h2 {
+    font-size: 1.5rem;
+    margin: 30px 0 10px 0;
+}
+
+.legal ul {
+    margin: 0 0 20px 25px;
+}
+
+.legal a {
+    color: var(--verde-oscuro);
+}
+
+.legal-fecha {
+    font-size: 1rem;
+    margin-top: 30px;
 }
 
 /* =========================================
    RESPONSIVE DESIGN (CELULARES)
 ========================================= */
 @media (max-width: 768px) {
+    body {
+        font-size: 1.1rem;
+        line-height: 1.65;
+    }
+
     .container {
-        padding: 40px 15px; /* Menos padding lateral y superior en celular */
+        padding: 28px 15px; /* Menos padding lateral y superior en celular */
+    }
+
+    p {
+        margin-bottom: 15px;
     }
 
     header {
-        padding-top: 40px;
+        padding-top: 10px;
+    }
+
+    .welcome-badge {
+        margin-bottom: 15px;
     }
 
     header h1 {
         font-size: 2.2rem; /* Achicado para que no desborde */
     }
 
-    .subtitle {
+    .hero-lead {
         font-size: 1.2rem;
+        margin-bottom: 15px;
     }
 
-    .hero-description {
+    .subtitle {
         font-size: 1.1rem;
+        margin-bottom: 20px;
     }
 
-    .btn-hero {
+    .hero-cta {
+        margin-bottom: 20px;
+    }
+
+    .btn-whatsapp {
         font-size: 1.1rem;
         padding: 8px 25px 8px 10px;
     }
-    
+
     .profile-section, .dual-content {
         flex-direction: column;
         text-align: center;
-        gap: 30px;
+        gap: 20px;
+    }
+
+    .profile-section {
+        align-items: center;
+        margin-top: 0;
     }
 
     .section-title {
         font-size: 1.8rem;
+        margin-bottom: 18px;
     }
 
     .section-title.left-align {
         text-align: center;
     }
 
-    .intro-text {
+    .situaciones-list {
         font-size: 1.1rem;
-        padding: 25px 15px; /* Reducido el padding gigante en mobile */
+        padding: 12px 18px;
     }
-    
+
+    .situaciones-list li {
+        padding: 9px 0 9px 26px;
+    }
+
+    .situaciones-list li::before {
+        top: 17px;
+    }
+
     .profile-image img {
         width: 100%;
-        max-width: 280px;
+        max-width: 240px;
         height: auto;
         box-shadow: none; /* Quitamos la sombra corrida en celular para ahorrar espacio */
     }
 
+    .motivos {
+        margin-top: 18px;
+    }
+
+    .cierre {
+        font-size: 1.15rem;
+    }
+
+    .ninos-box {
+        padding: 24px 18px;
+        border-radius: 20px 20px 60px 20px;
+    }
+
+    .credenciales {
+        margin: 15px auto 0 auto;
+    }
+
+    .credenciales li {
+        padding: 8px 15px;
+        margin-bottom: 8px;
+    }
+
     .valores-box {
-        padding: 20px 15px;
+        padding: 18px 15px;
+        margin-top: 20px;
         text-align: left; /* Mantenemos texto alineado a la izq aunque la foto esté centrada */
     }
 
-    .dual-images {
-        width: 100%;
+    .valores-box h3 {
+        margin-bottom: 12px;
+    }
+
+    .valores-list li {
         align-items: center;
+        line-height: 1.4;
+        margin: 10px 0;
+    }
+
+    .section-cta {
+        margin-top: 20px;
+    }
+
+    .dual-section {
+        margin: 0 auto;
+    }
+
+    .dual-text {
+        width: 100%;
+    }
+
+    .fun-list {
+        margin: 20px 0 0 0;
+    }
+
+    .fun-list li {
+        margin: 12px 0;
+        padding: 16px;
+    }
+
+    /* Las dos fotos de formación, chicas y lado a lado */
+    .dual-images {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        max-width: 340px;
     }
 
     .photo-1, .photo-2 {
         transform: none; /* Quitamos rotación en cel para que se vea más limpio */
-        max-width: 100%;
+        flex: 1;
+        width: 0;
+        min-width: 0;
+        aspect-ratio: 4 / 5;
+        border-width: 4px;
     }
 
     .contact-wrapper {
         border-top-left-radius: 40px; /* Curva más suave en mobile */
-        margin-top: 40px;
+        margin-top: 15px;
     }
 
-    .contact-item {
-        font-size: 1.1rem;
-        padding: 8px 20px;
+    .contact-wrapper .modalidad-text {
+        font-size: 1.15rem;
+    }
+
+    .legal h1 {
+        font-size: 1.9rem;
+    }
+
+    /* Botón fijo de WhatsApp. El espacio al final evita que tape el pie */
+    html {
+        scroll-padding-bottom: 90px;
+    }
+
+    .con-boton-fijo {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
+    .boton-fijo {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        padding: 10px 15px calc(10px + env(safe-area-inset-bottom));
+        background-color: var(--fondo-crema);
+        box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    .boton-fijo .btn-whatsapp {
+        display: flex;
+        box-shadow: none;
+    }
+
+    .boton-fijo .btn-whatsapp:hover {
+        transform: none;
     }
 }
